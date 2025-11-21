@@ -1,18 +1,18 @@
 package com.joaorodolfo.meukanban.util
 
-import android.content.Context
 import android.view.LayoutInflater
+import androidx.fragment.app.Fragment
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.joaorodolfo.meukanban.databinding.BottomSheetBinding
 
-fun Context.showBottomSheet(
+fun Fragment.showBottomSheet(
     titleButton: Int,
     titleDialog: Int,
     message: String,
     onClick: () -> Unit
 ) {
-    val dialog = BottomSheetDialog(this)
-    val binding = BottomSheetBinding.inflate(LayoutInflater.from(this))
+    val dialog = BottomSheetDialog(requireContext())
+    val binding = BottomSheetBinding.inflate(LayoutInflater.from(requireContext()))
 
     binding.textViewTitle.setText(titleDialog)
     binding.textViewMessage.text = message
